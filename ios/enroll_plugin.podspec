@@ -20,6 +20,7 @@ A new Flutter plugin project.
   s.dependency 'dot-face-background-uniformity', '= 8.10.0'
   s.dependency 'dot-face-expression-neutral', '= 8.10.0'
   s.dependency 'dot-document', '= 8.10.0'
+  s.dependency 'FirebaseRemoteConfig'
   s.dependency 'Flutter'
   s.platform = :ios, '11.0'
 

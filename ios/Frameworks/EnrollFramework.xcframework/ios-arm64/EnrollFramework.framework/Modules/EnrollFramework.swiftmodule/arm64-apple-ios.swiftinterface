@@ -7,8 +7,11 @@ import AVKit
 import Combine
 import CommonCrypto
 import CoreLocation
+import CryptoKit
 import DeveloperToolsSupport
 @_exported import EnrollFramework
+import FirebaseCore
+import FirebaseRemoteConfig
 import Foundation
 import MapKit
 import QuartzCore
@@ -101,6 +104,7 @@ public enum EnrollMode {
   case update
   case authentication
   case forget
+  case signContarct
   public static func == (a: EnrollFramework.EnrollMode, b: EnrollFramework.EnrollMode) -> Swift.Bool
   public func hash(into hasher: inout Swift.Hasher)
   public var hashValue: Swift.Int {
@@ -126,8 +130,28 @@ public enum EnrollForcedDocumentType : Swift.String {
     get
   }
 }
+public enum EnrollContractSignatureMode : Swift.Int {
+  case lowRisk
+  case highRisk
+  case lowRiskFRA
+  case highRiskFRA
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+public enum EnrollContractSignaturetApproach : Swift.Int {
+  case applicant
+  case oraganization
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
 public struct EnrollInitModel {
-  public init(tenantId: Swift.String, tenantSecret: Swift.String, enrollEnviroment: EnrollFramework.EnrollEnviroment = .staging, localizationCode: EnrollFramework.LocalizationEnum = .en, enrollCallBack: (any EnrollFramework.EnrollCallBack)?, enrollMode: EnrollFramework.EnrollMode, skipTutorial: Swift.Bool? = false, enrollColors: EnrollFramework.EnrollColors? = nil, levelOffTrustId: Swift.String? = nil, applicantId: Swift.String? = nil, correlationId: Swift.String? = nil, updateSteps: [EnrollFramework.EnrollUpdateTypes]? = nil, customFontName: Swift.String? = nil, isEgyptionNationalId: Swift.Bool = false, forcedDocumentType: EnrollFramework.EnrollForcedDocumentType? = EnrollForcedDocumentType.deafult, requestId: Swift.String?) throws
+  public init(tenantId: Swift.String, tenantSecret: Swift.String, enrollEnviroment: EnrollFramework.EnrollEnviroment = .staging, localizationCode: EnrollFramework.LocalizationEnum = .en, enrollCallBack: (any EnrollFramework.EnrollCallBack)?, enrollMode: EnrollFramework.EnrollMode, skipTutorial: Swift.Bool? = false, enrollColors: EnrollFramework.EnrollColors? = nil, levelOffTrustId: Swift.String? = nil, applicantId: Swift.String? = nil, correlationId: Swift.String? = nil, updateSteps: [EnrollFramework.EnrollUpdateTypes]? = nil, customFontName: Swift.String? = nil, isEgyptionNationalId: Swift.Bool = false, forcedDocumentType: EnrollFramework.EnrollForcedDocumentType? = EnrollForcedDocumentType.deafult, requestId: Swift.String?, contractTemplateId: Swift.Int?, signContarctParam: Swift.String?) throws
 }
 extension UIKit.UIDevice {
   @_Concurrency.MainActor @preconcurrency public static let modelName: Swift.String
@@ -303,6 +327,12 @@ extension EnrollFramework.EnrollMode : Swift.Hashable {}
 extension EnrollFramework.EnrollForcedDocumentType : Swift.Equatable {}
 extension EnrollFramework.EnrollForcedDocumentType : Swift.Hashable {}
 extension EnrollFramework.EnrollForcedDocumentType : Swift.RawRepresentable {}
+extension EnrollFramework.EnrollContractSignatureMode : Swift.Equatable {}
+extension EnrollFramework.EnrollContractSignatureMode : Swift.Hashable {}
+extension EnrollFramework.EnrollContractSignatureMode : Swift.RawRepresentable {}
+extension EnrollFramework.EnrollContractSignaturetApproach : Swift.Equatable {}
+extension EnrollFramework.EnrollContractSignaturetApproach : Swift.Hashable {}
+extension EnrollFramework.EnrollContractSignaturetApproach : Swift.RawRepresentable {}
 extension EnrollFramework.RelativeTimeStringType : Swift.Equatable {}
 extension EnrollFramework.RelativeTimeStringType : Swift.Hashable {}
 extension EnrollFramework.DateComponentType : Swift.Equatable {}
