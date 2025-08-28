@@ -24,14 +24,14 @@ Recognition), to cut back on the risks of human-based errors and time needed for
 1- Run this command with Flutter:
 
 ```bash
- $ flutter pub add enroll_plugin
+ $ flutter pub add enroll_plugin_custom
 ```
 
 This will add a line like this to your package's pubspec.yaml (and run an implicit flutter pub get):
 
 ```bash
  dependencies:
-   enroll_plugin: ^latest_version
+   enroll_plugin_custom: ^latest_version
 ```
 
 - You can find the latest version here https://pub.dev/packages/enroll_plugin/versions
